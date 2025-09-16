@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UP FIL 2025 - Disponibilidad de Espacios</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: #2a5298; 
+            color: white;
+        }
+        
+        .container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            color: black;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 { 
+            text-align: center; 
+            background: #1e3c72; 
+            color: white; 
+            padding: 20px; 
+            margin: -20px -20px 20px -20px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .info-banner {
+            background: #e7f3ff;
+            border: 2px solid #2a5298;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .info-banner h3 {
+            color: #2a5298;
+            margin: 0 0 10px 0;
+        }
+        
+        .login { 
+            margin: 20px 0; 
+            padding: 15px; 
+            background: #f5f5f5; 
+            border-radius: 5px;
+        }
+        
+        .login input { 
+            padding: 8px; 
+            margin: 5px; 
+            border: 1px solid #ccc; 
+            border-radius: 3px;
+        }
+        
+        .login button { 
+            padding: 8px 15px; 
+            margin: 5px; 
+            border: none; 
+            border-radius: 3px; 
+            cursor: pointer;
+        }
+        
+        .btn-login { background: #28a745; color: white; }
+        .btn-logout { background: #dc3545; color: white; }
+        
+        .legend { 
+            margin: 20px 0; 
+            padding: 10px; 
+            background: #f8f9fa; 
+            border-radius: 5px;
+        }
+        
+        .legend-item { 
+            display: inline-block; 
+            margin: 5px 15px; 
+        }
+        
+        .color-box { 
+            width: 20px; 
+            height: 20px; 
+            display: inline-block; 
+            margin-right: 5px; 
+            vertical-align: middle;
+            border: 1px solid #333;
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        
+        th, td { 
+            border: 1px solid #ccc; 
+            padding: 5px; 
+            text-align: center;
+        }
+        
+        th { 
+            background: #8b0000; 
+            color: white; 
+            height: 50px;
+        }
+        
+        .time-col { 
+            background: #e9ecef; 
+            font-weight: bold; 
+            color: #2a5298;
+        }
+        
+        .slot { 
+            height: 40px; 
+            cursor: pointer; 
+            font-size: 10px; 
+            font-weight: bold;
+            border-radius: 3px;
+            margin: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .available { 
+            background: #bc8f4b; 
+            color: white; 
+        }
+        
+        .available:hover { 
+            background: #a67c42; 
+            transform: scale(1.02); 
+        }
+        
+        .editorial { 
+            background: #6c757d; 
+            color: white; 
+            cursor: not-allowed; 
+        }
+        
+        .occupied { 
+            background: #dc3545; 
+            color: white; 
+            cursor: pointer; 
+        }
+        
+        .occupied:hover { 
+            background: #c82333; 
+            transform: scale(1.02); 
+        }
+        
+        .unavailable { 
+            background: #f8f9fa; 
+            color: #999; 
+            cursor: not-allowed; 
+        }
+        
+        .area-name { 
+            font-size: 9px; 
+            margin-top: 2px; 
+        }
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            z-index: 1000;
+        }
+        
+        .modal-content { 
+            background: white; 
+            margin: 15% auto; 
+            padding: 20px; 
+            width: 300px; 
+            border-radius: 10px;
+        }
+        
+        .modal input { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 5px;
+        }
+        
+        .modal button { 
+            padding: 10px 15px; 
+            margin: 5px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+        }
+        
+        .btn-save { background: #28a745; color: white; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn-cancel { background: #6c757d; color: white; }
+        
+        .status { color: #28a745; font-weight: bold; margin-left: 10px; }
+        
+        .public-notice {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            body { margin: 10px; }
+            .container { padding: 15px; }
+            h1 { font-size: 1.5em; padding: 15px; }
+            table { font-size: 11px; }
+            .slot { height: 35px; font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 UP en la FIL Guadalajara 2025<br>
+        <small>Universidad Panamericana - Disponibilidad de Espacios en el Foro</small></h1>
+        
+        <div class="info-banner">
+            <h3>📅 Fechas del Evento</h3>
+            <p><strong>Sábado 29 de Noviembre al Domingo 7 de Diciembre, 2025</strong></p>
+            <p>Consulta aquí los espacios disponibles para presentaciones académicas</p>
+        </div>
+        
+        <div class="public-notice">
+            ✅ <strong>Tablero Público:</strong> Cualquier persona puede consultar la disponibilidad en tiempo real
+        </div>
+        
+        <div class="login">
+            <strong>🔐 Acceso de Administrador (Solo para UP):</strong>
+            <input type="text" id="user" placeholder="Usuario">
+            <input type="password" id="pass" placeholder="Contraseña">
+            <button class="btn-login" onclick="login()">Iniciar Sesión</button>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            <span id="status" class="status"></span>
+        </div>
+        
+        <div class="contact-info">
+            <strong>📞 Para solicitar espacios:</strong><br>
+            Complete el <a href="https://forms.gle/ieYTtQfqTh5U5wKS6" target="_blank">Formulario de Reservación</a> 
+            y espere la confirmación en este tablero.
+        </div>
+        
+        <div class="legend">
+            <strong>📊 Leyenda de Estados:</strong>
+            <div class="legend-item">
+                <div class="color-box" style="background: #bc8f4b;"></div>
+                <strong>Disponible</strong> - Espacio libre para reservar
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #6c757d;"></div>
+                <strong>Editorial</strong> - Reservado para comités editoriales
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #dc3545;"></div>
+                <strong>Ocupado</strong> - Espacio ya reservado
+            </div>
+        </div>
+        
+        <table>
+            <tr>
+                <th class="time-col">🕐 HORARIO</th>
+                <th>SAB 29<br><small>NOV</small></th>
+                <th>DOM 30<br><small>NOV</small></th>
+                <th>LUN 1<br><small>DIC</small></th>
+                <th>MAR 2<br><small>DIC</small></th>
+                <th>MIE 3<br><small>DIC</small></th>
+                <th>JUE 4<br><small>DIC</small></th>
+                <th>VIE 5<br><small>DIC</small></th>
+                <th>SAB 6<br><small>DIC</small></th>
+                <th>DOM 7<br><small>DIC</small></th>
+            </tr>
+            <tbody id="calendar"></tbody>
+        </table>
+        
+        <div class="contact-info">
+            <strong>ℹ️ Información Adicional:</strong><br>
+            • Las actividades tienen duración de 60 minutos<br>
+            • Los espacios editoriales (mañanas lun-mié) están reservados para UP y universidades hermanas<br>
+            • Para dudas contactar a la organización del evento
+        </div>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Gestionar Espacio</h3>
+            <input type="text" id="area" placeholder="Área Académica">
+            <div>
+                <button class="btn-save" onclick="save()">💾 Guardar</button>
+                <button class="btn-delete" id="del-btn" onclick="deleteRes()" style="display:none;">🗑️ Eliminar</button>
+                <button class="btn-cancel" onclick="close()">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Configuración de horarios
+        var schedule = {
+            0: ['13','15','17','19'],              // SAB 29
+            1: ['9','11','13','15','17','19'],     // DOM 30  
+            2: ['9','11','13','15','17','19'],     // LUN 1
+            3: ['9','11','13','15','17','19'],     // MAR 2
+            4: ['9','11','13','15','17','19'],     // MIE 3
+            5: ['9','11','13','15','17','19'],     // JUE 4
+            6: ['9','11','13','15','17','19','21'], // VIE 5
+            7: ['9','11','13','15','17','19'],     // SAB 6
+            8: ['9','11','13','15','17','19']      // DOM 7
+        };
+        
+        // Espacios editoriales (mañanas lun-mié)
+        var editorial = {
+            2: ['9','11','13'], // LUN 1
+            3: ['9','11','13'], // MAR 2
+            4: ['9','11','13']  // MIE 3
+        };
+        
+        var times = ['9','11','13','15','17','19','21'];
+        var days = ['SAB 29','DOM 30','LUN 1','MAR 2','MIE 3','JUE 4','VIE 5','SAB 6','DOM 7'];
+        
+        // Variables de estado
+        var user = null;
+        var reservations = {};
+        var currentSlot = null;
+        
+        // Funciones principales
+        function load() {
+            var data = localStorage.getItem('fil-calendar-2025-public');
+            if (data) {
+                try {
+                    reservations = JSON.parse(data);
+                } catch (e) {
+                    reservations = {};
+                }
+            }
+        }
+        
+        function save_data() {
+            localStorage.setItem('fil-calendar-2025-public', JSON.stringify(reservations));
+        }
+        
+        function login() {
+            var u = document.getElementById('user').value.trim();
+            var p = document.getElementById('pass').value;
+            
+            if ((u === 'Administrador' && p === 'admin2025') || (u === 'Mariana' && p === 'mariana2025')) {
+                user = u;
+                document.getElementById('status').textContent = '✅ Conectado: ' + u;
+                document.getElementById('user').value = '';
+                document.getElementById('pass').value = '';
+                build();
+                alert('🎉 Bienvenido ' + u + '!\nAhora puedes gestionar los espacios del foro.');
+            } else if (u && p) {
+                alert('❌ Credenciales incorrectas\n\nSolo personal autorizado de UP puede administrar espacios.');
+            }
+        }
+        
+        function logout() {
+            user = null;
+            document.getElementById('status').textContent = '';
+            document.getElementById('user').value = '';
+            document.getElementById('pass').value = '';
+            build();
+            alert('👋 Sesión cerrada\nVolviste al modo de consulta pública.');
+        }
+        
+        function build() {
+            var cal = document.getElementById('calendar');
+            cal.innerHTML = '';
+            
+            for (var t = 0; t < times.length; t++) {
+                var time = times[t];
+                var row = document.createElement('tr');
+                
+                // Columna de tiempo
+                var timeCell = document.createElement('td');
+                timeCell.className = 'time-col';
+                timeCell.textContent = time + ':00 hrs';
+                row.appendChild(timeCell);
+                
+                // Columnas de días
+                for (var d = 0; d < 9; d++) {
+                    var cell = document.createElement('td');
+                    var slot = document.createElement('div');
+                    slot.className = 'slot';
+                    
+                    var id = d + '-' + time;
+                    var hasTime = schedule[d] && schedule[d].indexOf(time) >= 0;
+                    var isEdit = editorial[d] && editorial[d].indexOf(time) >= 0;
+                    var reserved = reservations[id];
+                    
+                    if (!hasTime) {
+                        slot.className += ' unavailable';
+                        slot.textContent = '-';
+                    } else if (isEdit) {
+                        slot.className += ' editorial';
+                        slot.innerHTML = '<div>EDITORIAL</div>';
+                    } else if (reserved) {
+                        slot.className += ' occupied';
+                        slot.innerHTML = '<div>OCUPADO</div><div class="area-name">' + reserved + '</div>';
+                        if (user) {
+                            slot.style.cursor = 'pointer';
+                            slot.setAttribute('data-day', d);
+                            slot.setAttribute('data-time', time);
+                            slot.onclick = function() {
+                                var day = parseInt(this.getAttribute('data-day'));
+                                var time = this.getAttribute('data-time');
+                                openModal(day, time, true);
+                            };
+                        }
+                    } else {
+                        slot.className += ' available';
+                        slot.innerHTML = '<div>DISPONIBLE</div>';
+                        if (user) {
+                            slot.style.cursor = 'pointer';
+                            slot.setAttribute('data-day', d);
+                            slot.setAttribute('data-time', time);
+                            slot.onclick = function() {
+                                var day = parseInt(this.getAttribute('data-day'));
+                                var time = this.getAttribute('data-time');
+                                openModal(day, time, false);
+                            };
+                        }
+                    }
+                    
+                    cell.appendChild(slot);
+                    row.appendChild(cell);
+                }
+                
+                cal.appendChild(row);
+            }
+        }
+        
+        function openModal(day, time, edit) {
+            if (!user) {
+                alert('🔐 Acceso Restringido\n\nPara gestionar espacios necesitas iniciar sesión como administrador de UP.');
+                return;
+            }
+            
+            currentSlot = {day: day, time: time};
+            var modal = document.getElementById('modal');
+            var title = document.getElementById('modal-title');
+            var areaInput = document.getElementById('area');
+            var delBtn = document.getElementById('del-btn');
+            
+            modal.style.display = 'block';
+            title.textContent = (edit ? '✏️ Editar - ' : '📝 Reservar - ') + days[day] + ' ' + time + ':00';
+            
+            if (edit) {
+                var reservationId = day + '-' + time;
+                areaInput.value = reservations[reservationId] || '';
+                delBtn.style.display = 'inline-block';
+            } else {
+                areaInput.value = '';
+                delBtn.style.display = 'none';
+            }
+            
+            areaInput.focus();
+        }
+        
+        function close() {
+            document.getElementById('modal').style.display = 'none';
+            currentSlot = null;
+        }
+        
+        function save() {
+            if (!currentSlot) return;
+            
+            var area = document.getElementById('area').value.trim();
+            if (!area) {
+                alert('⚠️ Campo Requerido\n\nPor favor ingresa el nombre del área académica');
+                return;
+            }
+            
+            var id = currentSlot.day + '-' + currentSlot.time;
+            reservations[id] = area;
+            save_data();
+            build();
+            close();
+            alert('✅ Reserva Confirmada\n\n' + days[currentSlot.day] + ' ' + currentSlot.time + ':00 hrs\nÁrea: ' + area);
+        }
+        
+        function deleteRes() {
+            if (!currentSlot) {
+                alert('❌ Error: No hay evento seleccionado');
+                return;
+            }
+            
+            var dayName = days[currentSlot.day];
+            var timeSlot = currentSlot.time + ':00';
+            var eventId = currentSlot.day + '-' + currentSlot.time;
+            var eventArea = reservations[eventId];
+            
+            var confirmMessage = '🗑️ Confirmar Eliminación\n\n' +
+                                '¿Estás seguro de eliminar esta reserva?\n\n' +
+                                '📅 Día: ' + dayName + '\n' +
+                                '🕐 Hora: ' + timeSlot + '\n' +
+                                '🏛️ Área: ' + (eventArea || 'Sin especificar');
+            
+            if (confirm(confirmMessage)) {
+                delete reservations[eventId];
+                save_data();
+                build();
+                close();
+                alert('✅ Evento Eliminado\n\n' + dayName + ' ' + timeSlot + ' ahora está disponible\n\nÁrea liberada: ' + (eventArea || 'Sin especificar'));
+            }
+        }
+        
+        // Event listeners
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('modal')) {
+                close();
+            }
+        }
+        
+        document.getElementById('pass').onkeypress = function(e) {
+            if (e.key === 'Enter') login();
+        }
+        
+        document.getElementById('area').onkeypress = function(e) {
+            if (e.key === 'Enter') save();
+        }
+        
+        // Inicialización
+        load();
+        build();
+        
+        // Actualización automática cada 30 segundos para mostrar cambios de otros usuarios
+        setInterval(function() {
+            if (!document.getElementById('modal').style.display || document.getElementById('modal').style.display === 'none') {
+                load();
+                build();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
